@@ -1,0 +1,38 @@
+# Copy to config.yaml in your image root (or CWD) and edit paths.
+model:
+  repo_id: "SmilingWolf/wd-eva02-large-tagger-v3"
+  onnx_name: "model.onnx"
+  tags_name: "selected_tags.csv"
+  im_size: 448
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+thresholds:
+  general: 0.35
+  character: 0.50
+  rating: 0.25
+  top_k: 40
+
+rating_to_bucket:
+  all_ages: ["general", "sensitive"]
+  adult: ["questionable", "explicit"]
+
+rating_margin: 0.02
+
+paths:
+  cache_dir: null
+  sqlite_path: "tagger_state.sqlite3"
+  staging_all_ages: "staging/all-ages"
+  staging_adult: "staging/adult"
+  staging_review: "staging/review"
+  r2_prefix_all_ages: "all-ages"
+  r2_prefix_adult: "adult"
+  r2_prefix_review: "review"
+
+scan:
+  extensions: [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"]
+
+export:
+  use_hardlink: false
+  sidecar_txt: true
+  write_manifest_jsonl: true
